@@ -1,0 +1,19 @@
+local P,RS,U=game:GetService("Players"),game:GetService("RunService"),game:GetService("UserInputService")
+local lp,cam=P.LocalPlayer,workspace.CurrentCamera
+local pg=lp:FindFirstChildOfClass("PlayerGui") or lp:WaitForChild("PlayerGui")
+if pg:FindFirstChild("MOKHTAR_LITE") then pg.MOKHTAR_LITE:Destroy() end
+local sg=Instance.new("ScreenGui",pg); sg.Name,sg.ResetOnSpawn="MOKHTAR_LITE",false
+
+local cf="mokhtar_lang_cfg.txt"
+local function gL() local ok,s=pcall(function() return (isfile and readfile and isfile(cf)) and readfile(cf) end); return (ok and (s=="EN" or s=="AR" or s=="KU")) and s or "AR" end
+local function sL(v) pcall(function() if writefile then writefile(cf,v) end end) end
+
+local langs,lang={"EN","AR","KU"},gL()
+local lIdx=(lang=="EN" and 1) or (lang=="AR" and 2) or 3
+local cols,cIdx={Color3.fromRGB(85,255,170),Color3.fromRGB(85,180,255),Color3.fromRGB(255,95,95),Color3.fromRGB(245,250,248)},4
+local cN={"Green","Blue","Red","White"}
+local acc,tr=cols[cIdx],0.45
+
+local T={
+	EN={Utilities="Utilities",Targeting="Targeting",Protection="Protection",MapScripts="Map Scripts",spd="Speed",jmp="Jump",flySpd="Fly Speed",fly="Fly",saveP="Save Pos",tpP="TP Pos",clip="NoClip",inv="Invisible",ctp="Click TP",ePlr="ESP Players",eTool="ESP Tools",eName="ESP Names",eNpc="ESP NPC",tp="TP",stick="Stick",spec="Spec",fling="Fling",af="Anti-Fling",tf="Touch Fling",set="Settings",lng="Lang",col="Color",alp="Trans",noMap="No script for this map",hasMap="Map scripts ready",pick="Server Players",tgt="Target",on="RUN",off="STOP",go="GO"},
+	AR={Utilities="الاستخدامات",Targeting="الاستهداف",Protection="الحماية",MapScripts="سكربتات الماب",spd="السرعة",jmp="القفز",flySpd="سرعة الطيران",fly="طيران",saveP="حفظ المكان",tpP="انتقال للمكان",clip="اختراق",inv="اختفاء",ctp="لمس TP",ePlr="كشف لاعبين",eTool="كشف أدوات",eName="ك
